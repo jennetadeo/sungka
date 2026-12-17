@@ -28,13 +28,21 @@
       .site-footer a { color: #7a6d63; }
       .site-footer a:hover { color: #a0522d; }
       /* Header, game and footer share one screen; the game takes what is left. */
-      body { display: flex; flex-direction: column; min-height: 100dvh; }
+      body { display: flex; flex-direction: column; min-height: 100dvh; background-repeat: no-repeat; }
+      /* Behind Safari's toolbars, show the tan of the game's background edge, not a restart of its light gradient. */
+      html { background-color: #e7d7c1; }
       #root { flex: 1; min-height: 0; display: flex; flex-direction: column; }
       #root .app-shell { min-height: 0; flex: 1; width: 100%; }
-      @media (max-width: 600px) {
-        .site-header { padding-top: 10px; }
-        .site-header .site-wrap { padding: 0 18px; }
+      /* Phones: the game sizes its board to fill the screen exactly, so the header goes and the credit
+         floats in the bottom-right corner, taking no space. */
+      body:has(.layout-vertical) .site-header, body:has(.layout-landscape) .site-header,
+      body:has(.layout-vertical) .site-footer .site-extra, body:has(.layout-landscape) .site-footer .site-extra { display: none; }
+      body:has(.layout-vertical) .site-footer, body:has(.layout-landscape) .site-footer {
+        position: fixed; z-index: 1; right: 10px; bottom: 8px; padding: 0; font-size: 11px; line-height: 1.3; opacity: 0.75;
       }
+      body:has(.layout-vertical) .site-footer .site-wrap, body:has(.layout-landscape) .site-footer .site-wrap { padding: 0; }
+      /* Two short lines, so it fits in the strip beside the board on narrow phones. */
+      body:has(.layout-vertical) .site-footer span, body:has(.layout-landscape) .site-footer span { display: block; width: 64px; text-align: right; }
     </style>
   </head>
   <body>
@@ -50,10 +58,10 @@
     <div id="root"></div>
     <footer class="site-footer">
       <div class="site-wrap">
-        <span>Made by <a href="/">Jenne</a></span>
+        <span class="site-extra">Made by <a href="/">Jenne</a></span>
         <span>Built with <a href="https://agentduel.com">Agent Duel</a></span>
-        <a href="/posts/sungka/">How I built it</a>
-        <a href="https://github.com/jennetadeo/sungka">Source</a>
+        <a class="site-extra" href="/posts/sungka/">How I built it</a>
+        <a class="site-extra" href="https://github.com/jennetadeo/sungka">Source</a>
       </div>
     </footer>
   </body>
